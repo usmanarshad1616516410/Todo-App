@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.todoapp.databinding.ItemTodoBinding
-import com.example.todoapp.domain.TodoModel
+import com.example.todoapp.domain.model.TodoModel
 
 class TodoAdapter(
     private val onItemClick: (TodoModel) -> Unit,

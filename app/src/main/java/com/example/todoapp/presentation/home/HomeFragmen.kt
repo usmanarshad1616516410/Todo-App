@@ -11,7 +11,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.todoapp.R
 import com.example.todoapp.data.database.TodoDatabase
-import com.example.todoapp.data.TodoRepositoryImpl
+import com.example.todoapp.data.repository.TodoRepositoryImpl
 import com.example.todoapp.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
@@ -24,7 +24,7 @@ class HomeFragment : Fragment() {
     private val viewModel: HomeViewModel by viewModels {
         val database = TodoDatabase.getDatabase(requireContext())
         val repository = TodoRepositoryImpl(database.todoDao())
-        HomeViewModel.Factory(repository)
+        HomeViewModelFactory(repository)
     }
 
     override fun onCreateView(
@@ -80,7 +80,10 @@ class HomeFragment : Fragment() {
 
     private fun setupFab() {
         binding.fabAdd.setOnClickListener {
-            val bundle = Bundle().apply { putInt("todoId", -1) }
+
+//            val bundle = Bundle().apply { putInt("todoId", -1) }
+            val bundle = Bundle()
+            bundle.putInt("todoId", -1)
             findNavController().navigate(R.id.action_home_to_addEdit, bundle)
         }
     }

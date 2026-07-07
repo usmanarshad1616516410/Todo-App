@@ -9,7 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.todoapp.data.database.TodoDatabase
-import com.example.todoapp.data.TodoRepositoryImpl
+import com.example.todoapp.data.repository.TodoRepositoryImpl
 import com.example.todoapp.databinding.FragmentAddEditBinding
 
 class AddEditFragment : Fragment() {
@@ -22,7 +22,7 @@ class AddEditFragment : Fragment() {
     private val viewModel: AddEditViewModel by viewModels {
         val todoDao = TodoDatabase.getDatabase(requireContext()).todoDao()
         val repository = TodoRepositoryImpl(todoDao)
-        AddEditViewModel.Factory(repository)
+        AddEditViewModelFactory(repository)
     }
 
     override fun onCreateView(

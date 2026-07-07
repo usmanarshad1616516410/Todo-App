@@ -31,7 +31,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Todo description"
+            android:text="@string/tv_todo_description"
             android:textColor="@color/secondaryTextColor"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="@+id/tvTitle"

@@ -3,10 +3,9 @@ package com.example.todoapp.presentation.addedit
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.todoapp.domain.TodoModel
-import com.example.todoapp.domain.TodoRepository
+import com.example.todoapp.domain.model.TodoModel
+import com.example.todoapp.domain.repository.TodoRepository
 import kotlinx.coroutines.launch
 
 class AddEditViewModel(
@@ -55,15 +54,4 @@ class AddEditViewModel(
         return result
     }
 
-    class Factory(
-        private val repository: TodoRepository
-    ) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            if (modelClass.isAssignableFrom(AddEditViewModel::class.java)) {
-                @Suppress("UNCHECKED_CAST")
-                return AddEditViewModel(repository) as T
-            }
-            throw IllegalArgumentException("Unknown ViewModel class")
-        }
-    }
 }

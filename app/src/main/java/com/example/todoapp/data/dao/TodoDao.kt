@@ -7,7 +7,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.example.todoapp.data.TodoEntity
+import com.example.todoapp.data.entity.TodoEntity
 
 @Dao
 interface TodoDao {
